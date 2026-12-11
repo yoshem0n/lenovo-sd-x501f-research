@@ -1,34 +1,19 @@
-# Debian Porting Research
+# Debian porting
 
-## Objective
+| Component | Observed baseline |
+|---|---|
+| Distribution | Debian GNU/Linux 13 (trixie), 13.8 at diagnostic time |
+| Architecture | AArch64 |
+| Kernel | `7.3.6-m10kore3-zram-lite-r19` |
+| Kernel build flags | SMP, PREEMPT |
+| Init | systemd |
+| Package management | APT / dpkg |
+| Root filesystem | OverlayFS over eMMC |
+| Swap | zram, approximately 967 MiB |
+| Graphics | DRM/KMS, Mesa Freedreno |
+| Audio | ALSA |
+| Video | V4L2 and media controller |
 
-Run Debian ARM64 on the SD-X501F while eventually restoring the device's hardware functionality.
+Board-specific work covers display initialization, touch, device tree integration, clock and regulator dependencies, peripheral binding and power management. The full kernel patch series, exact source revision and reproducible build configuration have not been audited for publication. A running version string does not establish an upstream kernel release or mainline support.
 
-## Components
-
-- Linux ARM64 kernel
-- SD-X501F device-tree support
-- Ubuntu-derived Linux boot filesystem
-- extlinux configuration
-- Diagnostic initramfs
-- USB ACM console
-- Debian root filesystem
-- switch_root and systemd
-
-## Research observations
-
-Earlier diagnostic records were reported to show Debian startup progress on hardware. The display remained black, and a stable interactive Debian session was not established.
-
-Virtual switch_root and systemd checks do not prove physical-device functionality.
-
-An R1 kernel build was reported completed and checked offline on 2026-11-27. Successful operation of that revision on the physical device remains unverified.
-
-## Outstanding validation
-
-- Reliable login and console
-- Display and touchscreen
-- Wireless networking
-- Audio and microphones
-- Power management
-- Long-term stability
-- Fully reproducible build and installation
+The current port is a research environment. A repeatable installation/recovery procedure and end-to-end image build remain validation goals.

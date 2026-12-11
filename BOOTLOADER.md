@@ -1,42 +1,21 @@
-# Bootloader and Boot Architecture
+# Boot environment
 
-## Intended architecture
+The early research investigated lk2nd-based Linux boot. The current development environment does not use lk2nd, according to the maintainer's confirmation. It retains the existing Lenovo bootloader and uses the M10 R88 boot environment, R19 kernel, M10 device tree and initramfs.
 
-```text
-Stock boot chain / aboot
-        |
-        v
-boot_b: lk2nd
-        |
-        v
-system_b: ext2 Linux boot filesystem
-        |
-        v
-extlinux.conf
-        |
-        v
-Kernel + DTB + initramfs
-        |
-        v
-pmOS_root: Debian root filesystem
-        |
-        v
-switch_root / systemd
+Conceptual sequence (not a verified binary layout):
+
+```
+Lenovo bootloader
+  -> M10 BOOT R88
+  -> Linux kernel R19 / M10 device tree / initramfs
+  -> Debian 13 ARM64 root filesystem
+  -> systemd
 ```
 
-This is the design being investigated, not confirmation of a complete working deployment.
+The operating system and running kernel were verified on hardware. The exact R88 image header, load addresses, partition selection and initramfs implementation have not been independently re-examined for this documentation snapshot. No claim is made about internal bootloader implementation or extlinux usage in the current environment.
 
-## Prior observations
+## Startup observation
 
-- Fastboot and EDL communication were observed.
-- The bootloader reported an unlocked state.
-- Critical unlocking was not confirmed.
-- Some fastboot boot attempts stalled.
-- Multiple boot attempts produced a black screen.
-- Successful transfer or writing of an image does not establish a successful boot.
+A 10 December 2026 diagnostic recorded `systemd-analyze time`: kernel 34.950 s, userspace 21.887 s, total 56.837 s; graphical.target was reached 21.625 s into userspace. This excludes earlier bootloader time. It is one observation, not a performance guarantee.
 
-## Policy
-
-Retain the stock aboot and adapt the Ubuntu-derived boot architecture to SD-X501F hardware.
-
-No flashing procedure is provided.
+No flashing instructions or boot images are provided. See [storage](STORAGE.md) for the observed root filesystem layout.

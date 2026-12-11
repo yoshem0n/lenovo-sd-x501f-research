@@ -1,0 +1,16 @@
+# Research milestones
+
+## November 2026
+
+Early hardware and Linux boot research, investigation of the black-screen problem and initial board adaptation.
+
+## December 2026
+
+- Debian 13 ARM64 running with the R19 development kernel and M10 boot baseline.
+- LCD output and touch input demonstrated in development.
+- 8 December: runtime inventory recorded OverlayFS, V4L2 camera nodes and Venus codec registration.
+- 9 December: Adreno FD506 hardware rendering test reported successful with EGL 1.5 / OpenGL ES 3.1.
+- 10 December: hardware diagnostics captured live device tree, driver bindings, GPIO properties, frequency policies, ALSA and IIO information.
+- 12 December: documentation consolidated into a hardware-focused research snapshot.
+
+These are research milestones, not release or deployment guarantees.

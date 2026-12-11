@@ -1,31 +1,28 @@
-# Black-Screen Investigation
+# Display, touch and GPU
 
-## Observed symptom
+Early Linux research encountered a black screen. The current environment has demonstrated LCD output and touch input. The individual changes that resolved the early issue have not been fully isolated for publication.
 
-The SD-X501F display remained black during previous boot experiments.
+## Display
 
-A black screen does not independently establish whether the kernel or Debian userspace has stopped.
+| Property | Observed value |
+|---|---|
+| Panel compatible | `lenovo,sd-x501f-kd101n89-jd9365` |
+| Panel/controller identifiers | KD101N89 / JD9365, from DT compatible |
+| Native mode | 800 × 1280 |
+| Landscape logical resolution | 1280 × 800 (reported) |
+| Active DSI controller | `dsi@1a94000` |
+| DRM connector | DSI-1, connected and enabled |
+| Display driver | msm_dpu |
+| Framebuffer | msmdrmfb, 32 bpp, stride 3200 bytes |
+| Backlight | Qualcomm WLED; max_brightness 4095 |
+| Touch | Goodix-TS, `goodix,gt9xx`, I2C 1-0014 |
 
-## Candidate causes
+See [GPIO](GPIO_PINCTRL.md) for reset/enable/interrupts and [power](POWER_MANAGEMENT.md) for supply dependencies.
 
-| Area | Investigation |
-| --- | --- |
-| MIPI-DSI | Panel initialization commands |
-| Panel power | Regulators and reset sequence |
-| Backlight | GPIO, PWM or regulator control |
-| Device tree | Panel and power configuration |
-| DRM | Driver binding and display pipeline |
-| Framebuffer | Mode setting and handoff |
-| Kernel | Probe errors and module dependencies |
+## Hardware rendering
 
-## Evidence distinction
+A 9 December hardware rendering test was recorded in the development handover: EGL 1.5, GL_VENDOR `freedreno`, GL_RENDERER `FD506`, OpenGL ES 3.1 Mesa 26.3.0; red pixel readback RGBA 255,0,0,255 and result `ADRENO_HARDWARE_DRAW_PASS`. This is a reported functional result, not a newly executed test. DRM nodes `/dev/dri/card0` and `/dev/dri/renderD128` were also observed.
 
-**Hardware observation:** Black screen during boot experiments.
+GPU devfreq uses `simple_ondemand`. Supported frequencies at the diagnostic snapshot: 19.2, 133.3, 216, 320, 400, 510, 560 and 650 MHz. Maximum 650 MHz. See [power](POWER_MANAGEMENT.md).
 
-**Offline evidence:** Display-related kernel build artifacts were reported.
-
-**Hypotheses:** Incorrect panel initialization, power sequencing, backlight control or DRM integration.
-
-**Not established:** A verified root cause or a working display fix.
-
-Further investigation should prioritize existing logs and read-only inspection.
+Rotation has been exercised in development. Touch latency, rotation reliability, refresh timing, panel initialization command sequence, complete backlight/panel power-off and sustained GPU performance remain to be validated. Vulkan is not claimed.
