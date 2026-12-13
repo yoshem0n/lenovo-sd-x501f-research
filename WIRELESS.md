@@ -19,3 +19,7 @@
 DT node `serial@7aef000/bluetooth` declares `qcom-qca9379-bt` and `qcom,qca6174-bt`. UART HCI and enable GPIO 76 are part of the observed configuration. Bluetooth service presence is not proof of successful pairing or audio streaming.
 
 Firmware and calibration provenance, RF behavior, throughput, reconnection, coexistence and suspend/resume behavior require separate verification. No network identifiers, firmware blobs or private network settings are included.
+
+## Earlier functional observations
+
+The 7 December handover reports successful Wi-Fi connection, SSH access and a resume test, with timeout warnings (`-110`) still observed. Bluetooth UART initialization, controller power-on and scanning were also reported. A Bluetooth HCI timeout after resume was followed by controller reset and reinitialization in one trial. Peer communication, pairing, reconnection and sustained operation remain unqualified. These tests apply to the earlier R19 environment, not the newer boot candidate.

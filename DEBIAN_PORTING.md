@@ -16,4 +16,10 @@
 
 Board-specific work covers display initialization, touch, device tree integration, clock and regulator dependencies, peripheral binding and power management. The full kernel patch series, exact source revision and reproducible build configuration have not been audited for publication. A running version string does not establish an upstream kernel release or mainline support.
 
-The current port is a research environment. A repeatable installation/recovery procedure and end-to-end image build remain validation goals.
+The port remains a research environment. A repeatable installation/recovery procedure and end-to-end image build remain validation goals.
+
+## 13 December development candidate
+
+A subsequent Linux 7.3.6-based build and an ext4 root filesystem candidate have been prepared. The root image was reconstructed from the saved build layout; its offline filesystem consistency and required-file checks passed. The image includes Debian systemd, a matching candidate kernel-module directory and early root/overlay support files.
+
+A startup recovery was reported after boot and root-image changes. The exact running kernel, root-mount configuration, effective swap policy, module ABI and peripheral behavior must still be checked on the recovered unit. The table above remains the observed R19 baseline, not a description of the new runtime. The name of an image or partition is not evidence of the running operating system.

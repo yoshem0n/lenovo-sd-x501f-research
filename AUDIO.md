@@ -14,3 +14,7 @@ The live device tree declares `qcom,msm8953-qdsp6-sndcard` at `sound-card@c05100
 | Device 0:3 | compressed audio interface |
 
 PCM enumeration and mixer presence establish driver registration, not acoustic performance. The exact physical speaker amplifier, microphone wiring, mixer initialization, gain calibration, audio routing, capture fidelity and DSP shutdown behavior remain to be confirmed for this Linux baseline. Do not assume audio routing from other boards.
+
+## Limited functional tests
+
+The 7 December handover records maintainer-confirmed speaker playback and microphone recording followed by playback on 6 December. It identifies the development routing as QUAT MI2S for the speaker, TERT/DMIC for microphone paths and GPIO 44 for amplifier control. These are recorded configuration and test observations, not a complete schematic or validated mixer profile. Long-duration operation, gain calibration, acoustic quality, DSP release and behavior on the newer boot candidate remain unverified.

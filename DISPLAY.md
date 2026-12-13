@@ -26,3 +26,9 @@ A 9 December hardware rendering test was recorded in the development handover: E
 GPU devfreq uses `simple_ondemand`. Supported frequencies at the diagnostic snapshot: 19.2, 133.3, 216, 320, 400, 510, 560 and 650 MHz. Maximum 650 MHz. See [power](POWER_MANAGEMENT.md).
 
 Rotation has been exercised in development. Touch latency, rotation reliability, refresh timing, panel initialization command sequence, complete backlight/panel power-off and sustained GPU performance remain to be validated. Vulkan is not claimed.
+
+## Earlier R19 functional tests
+
+The 7 December handover records display blanking and restoration, brightness restoration, and panel regulator usage changes during display power control. These are functional observations, not electrical measurements. Goodix input registration was reported at 2.642 s and 3.215 s in two trials, compared with earlier initialization around 18 s; these are driver-registration times, not total boot times. Touch operation after resume was reported in three tests. Configuration-file warnings and long-term touch/rotation reliability remain open.
+
+The 13 December boot candidate has not been qualified against these display, input or GPU results.

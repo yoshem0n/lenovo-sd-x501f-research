@@ -29,3 +29,7 @@ Identify devices by their reported name/capabilities, not by a fixed node number
 ## RTSP
 
 Low-quality network video playback was reported in prior on-device testing. High-quality playback, codec selection, actual hardware decoding, sustained stability, recording and zero-copy paths are unverified. The earlier diagnostic also recorded missing FFmpeg, GStreamer command-line utilities and v4l2-ctl; the presence of a decoder node does not imply these userspace tools are installed.
+
+## Earlier limited capture and codec tests
+
+The 7 December handover records a five-frame RAW10 camera capture and PNG generation, as well as an earlier 24-frame H.264 test in RAM using the Venus path. These are limited reported development tests; the H.264 test direction and exact pipeline have not been independently audited for this documentation update. Neither result establishes full camera image quality, reliable encode/decode for all formats or sustained multimedia performance. No new candidate regression results are claimed.
